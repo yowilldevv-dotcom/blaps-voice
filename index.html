@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: blob: file:; media-src 'self' blob: mediastream:; connect-src 'self' https: wss:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blaps Voice</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.png">
+</head>
+<body>
+
+<!-- lobby -->
+<section id="lobby" class="lobby">
+  <div class="lcard">
+    <div class="brand"><svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c9 0 16 6 16 14s-7 14-16 14c-2 0-4 0-5-1l-7 4 2-7c-4-3-6-6-6-10C4 10 11 4 20 4z" fill="#fff"/><circle cx="15" cy="18" r="2.6" fill="#5b3df5"/><circle cx="25" cy="18" r="2.6" fill="#5b3df5"/></svg><div><h1>Blaps Voice</h1><p>Voice, video and screen share for Blaps.</p></div></div>
+    <form id="joinForm">
+      <label for="nameIn">Your name</label>
+      <input id="nameIn" maxlength="32" required autocomplete="nickname" placeholder="What should people call you?">
+      <label>Your colour</label>
+      <div class="sw" id="colorSw"></div>
+      <label for="roomIn">Room code</label>
+      <input id="roomIn" required placeholder="Paste a room code or blaps:// link from Blaps">
+      <p class="hint">In Blaps, open a voice channel and click <b>Join voice</b>. It opens here, ready to go.</p>
+      <div class="row"><button class="btn" type="submit" id="joinBtn">Join call</button><button class="btn gray" type="button" id="lobbySettings">Settings</button></div>
+    </form>
+    <div id="recent"></div>
+  </div>
+</section>
+
+<!-- in a call -->
+<section id="call" class="call" hidden>
+  <header class="chead">
+    <div class="ctitle"><span class="live"></span><b id="roomName">Call</b><small id="roomInfo"></small></div>
+    <div class="cacts"><span id="netNote" class="net" hidden></span><button class="ib" id="inviteBtn" title="Copy room code">🔗 Invite</button></div>
+  </header>
+  <div class="cbody">
+    <main id="stage" class="stage"></main>
+    <aside id="chat" class="chatp" hidden>
+      <div class="chathead">Call chat <button class="ib" id="chatClose" aria-label="Close chat">✕</button></div>
+      <div id="chatList" class="chatlist"></div>
+      <form id="chatForm" class="chatform"><input id="chatIn" maxlength="500" placeholder="Message the call" autocomplete="off"></form>
+    </aside>
+  </div>
+  <footer class="bar">
+    <div class="me"><span class="av s" id="meAv"></span><div><b id="meName"></b><small id="meState">Voice connected</small></div></div>
+    <div class="ctrls">
+      <button class="cb" id="micBtn" title="Mute (Ctrl+Shift+M)"><span class="ico">🎙</span><span class="lbl">Mute</span></button>
+      <button class="cb" id="deafBtn" title="Deafen (Ctrl+Shift+D)"><span class="ico">🎧</span><span class="lbl">Deafen</span></button>
+      <button class="cb" id="camBtn" title="Turn on camera"><span class="ico">📷</span><span class="lbl">Camera</span></button>
+      <button class="cb" id="scrBtn" title="Share your screen"><span class="ico">🖥</span><span class="lbl">Share</span></button>
+      <span class="ptt" id="pttTag" hidden>Push to talk: <kbd id="pttKeyTag"></kbd></span>
+    </div>
+    <div class="ctrls right">
+      <button class="cb small" id="chatBtn" title="Call chat"><span class="ico">💬</span><i class="dotb" id="chatDot" hidden></i></button>
+      <button class="cb small" id="setBtn" title="Settings"><span class="ico">⚙</span></button>
+      <button class="cb small red" id="leaveBtn" title="Leave call"><span class="ico">📞</span></button>
+    </div>
+  </footer>
+</section>
+
+<!-- settings -->
+<div class="ov" id="setOv" hidden>
+  <div class="settings">
+    <nav id="setNav"></nav>
+    <section id="setBody"></section>
+    <button class="x" id="setClose" aria-label="Close settings">✕</button>
+  </div>
+</div>
+
+<!-- screen picker -->
+<div class="ov" id="pickOv" hidden>
+  <div class="dlg wide"><h2>Share your screen</h2><p>Pick a screen or window.</p><div id="pickList" class="picks"></div>
+    <div class="row"><button class="btn gray" id="pickCancel" type="button">Cancel</button></div></div>
+</div>
+
+<div class="ctx" id="ctx" hidden></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
